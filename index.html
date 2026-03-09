@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti 💛</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff6b7, #ffd6e7, #ffe9a8);
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      padding: 30px 15px;
+    }
+
+    .container,
+    .sorpresa {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 2;
+      margin: 20px 0;
+    }
+
+    .sorpresa {
+      display: none;
+    }
+
+    h1 {
+      color: #d94f70;
+      margin-bottom: 10px;
+      font-size: 2.1rem;
+    }
+
+    .sub {
+      color: #7a4b2d;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    #mensaje {
+      white-space: pre-line;
+      color: #5c3d2e;
+      font-size: 1.12rem;
+      line-height: 1.8;
+      margin-bottom: 25px;
+      min-height: 260px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #ff7aa2;
+      color: white;
+      box-shadow: 0 6px 15px rgba(255, 122, 162, 0.4);
+      transition: transform 0.25s ease;
+      margin: 8px;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+    }
+
+    .extra {
+      margin-top: 12px;
+      color: #8a5b3d;
+      font-size: 0.95rem;
+    }
+
+    .ramo {
+      margin-bottom: 20px;
+    }
+
+    .ramo img {
+      width: 320px;
+      max-width: 85%;
+      display: block;
+      margin: 0 auto;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .frase-final {
+      white-space: pre-line;
+      color: #5c3d2e;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      margin-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .lluvia,
+    .girasol {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .lluvia {
+      top: -10vh;
+      animation: caer linear infinite;
+      opacity: 0.9;
+    }
+
+    .girasol {
+      animation: girar linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes girar {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      #mensaje,
+      .frase-final {
+        font-size: 1rem;
+      }
+
+      .ramo img {
+        width: 280px;
+      }
+
+      .container,
+      .sorpresa {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="pantallaPrincipal">
+    <h1>Para ti 🌻💛</h1>
+    <p class="sub">Un pequeño detalle para una mujer muy especial</p>
+
+    <div id="mensaje"></div>
+
+    <button id="btnMensaje">Toca aquí ✨</button>
+    <button id="btnSorpresa" style="display:none;">Has ganado una sorpresa 🎁</button>
+
+    <p class="extra">Con cariño, Jere 💌</p>
+  </div>
+
+  <div class="sorpresa" id="pantallaSorpresa">
+    <div class="ramo">
+      <img src="gervera.png" alt="Ramo de flores">
+    </div>
+
+    <div class="frase-final">
+SE QUE NO ES MUCHO.
+ES ALGO QUE NO ME HA COSTADO NADA DE PLATA,
+PERO LO HAGO CON MUCHO AMOR.
+
+Y SE QUE MERECES COSAS MUY BONITAS,
+PERO AHORA QUE ESTOY MUY CORTO DE DINERO
+NO PODRE DARTE.
+
+PERO EL DIA QUE TENGA 10 DOLARES,
+9 SON TUYOS.
+
+COMO DIJO EL GRAN FRANCO ESCAMILLA 💛
+    </div>
+  </div>
+
+  <script>
+    const mensajes = [
+`Hoy quise hacerte algo bonito...
+
+Porque entre tantas personas,
+tú tienes algo muy especial.
+
+Me gusta tu forma de ser,
+tu sonrisa,
+y la manera en que haces que todo se sienta más bonito.
+
+Admiro mucho la mujer que eres,
+y también la gran mamá que eres.`,
+
+`Tu niño tiene mucha suerte de tenerte.
+
+Y la verdad es que
+me gusta mucho verte feliz a los dos.
+
+Quería hacerte este pequeño detalle
+porque eres una persona muy especial para mí. 💕`,
+
+`No soy muy bueno diciendo todo lo que siento...
+
+Pero sí puedo decirte algo con sinceridad:
+
+me gustas mucho. 🌻💛`
+    ];
+
+    let indice = 0;
+
+    const mensaje = document.getElementById("mensaje");
+    const btnMensaje = document.getElementById("btnMensaje");
+    const btnSorpresa = document.getElementById("btnSorpresa");
+    const pantallaPrincipal = document.getElementById("pantallaPrincipal");
+    const pantallaSorpresa = document.getElementById("pantallaSorpresa");
+
+    mensaje.textContent = mensajes[0];
+
+    btnMensaje.addEventListener("click", function () {
+      indice++;
+
+      if (indice < mensajes.length) {
+        mensaje.textContent = mensajes[indice];
+      } else {
+        btnMensaje.style.display = "none";
+        btnSorpresa.style.display = "inline-block";
+      }
+    });
+
+    btnSorpresa.addEventListener("click", function () {
+      pantallaPrincipal.style.display = "none";
+      pantallaSorpresa.style.display = "block";
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+      explosionFinal();
+    });
+
+    function crearLluvia() {
+      const simbolos = ["💛", "💕", "🌻", "✨", "💖", "🌷", "🌹"];
+
+      for (let i = 0; i < 30; i++) {
+        const elem = document.createElement("div");
+        elem.className = "lluvia";
+        elem.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        elem.style.left = Math.random() * 100 + "vw";
+        elem.style.fontSize = (18 + Math.random() * 18) + "px";
+        elem.style.animationDuration = (5 + Math.random() * 4) + "s";
+        elem.style.animationDelay = Math.random() * 4 + "s";
+        document.body.appendChild(elem);
+      }
+    }
+
+    function crearGirasoles() {
+      for (let i = 0; i < 8; i++) {
+        const girasol = document.createElement("div");
+        girasol.className = "girasol";
+        girasol.textContent = "🌻";
+        girasol.style.left = Math.random() * 100 + "vw";
+        girasol.style.top = Math.random() * 100 + "vh";
+        girasol.style.fontSize = (24 + Math.random() * 20) + "px";
+        girasol.style.animationDuration = (6 + Math.random() * 5) + "s";
+        document.body.appendChild(girasol);
+      }
+    }
+
+    function explosionFinal() {
+      const simbolos = ["🌹", "🌻", "🌷", "💐", "✨", "💛"];
+
+      for (let i = 0; i < 24; i++) {
+        const elem = document.createElement("div");
+        elem.className = "lluvia";
+        elem.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        elem.style.left = Math.random() * 100 + "vw";
+        elem.style.fontSize = (24 + Math.random() * 20) + "px";
+        elem.style.animationDuration = (2 + Math.random() * 2) + "s";
+        elem.style.animationDelay = "0s";
+        document.body.appendChild(elem);
+      }
+    }
+
+    crearLluvia();
+    crearGirasoles();
+  </script>
+
+</body>
+</html>
